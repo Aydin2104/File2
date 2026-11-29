@@ -1,9 +1,6 @@
-{
-  "criteria": {
-    "use": {
-      "trigger": "minecraft:consume_item",
-      "conditions": { "item": { "items": "minecraft:feather" } }
-    }
-  },
-  "rewards": { "function": "maniac:ability_dash" }
-}
+advancement revoke @s only maniac:use_stealth
+item replace entity @s hotbar.2 with minecraft:ink_sac[custom_data={ability:"stealth"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:25.0,cooldown_group:"maniac:stealth"},item_name='{"text":"Покров тьмы (ПКМ)","color":"dark_purple","italic":false}'] 2
+effect give @s minecraft:invisibility 6 0 true
+effect give @s minecraft:speed 6 1 true
+particle minecraft:large_smoke ~ ~1 ~ 0.5 0.8 0.5 0.05 30
+playsound minecraft:entity.enderman.teleport master @a ~ ~ ~ 1.0 0.6
