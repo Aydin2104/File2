@@ -1,8 +1,3 @@
-# 1. Удаляем способность, если её выбросили на землю
-kill @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{ability:"radar"}}}}]
-
-# 2. Если игрок переложил способность в другой слот (или на курсор), очищаем её из инвентаря
-execute as @a[tag=maniac] unless items entity @s hotbar.1 minecraft:red_dye[custom_data~{ability:"radar"}] run clear @s minecraft:red_dye[custom_data~{ability:"radar"}]
-
-# 3. Если 2-й слот (hotbar.1) стал пустым (после очистки или выброса), мгновенно возвращаем предмет на место
-execute as @a[tag=maniac] unless items entity @s hotbar.1 minecraft:red_dye[custom_data~{ability:"radar"}] run item replace entity @s hotbar.1 with minecraft:red_dye[custom_data={ability:"radar",locked_slot:1b},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},use_remainder={id:"minecraft:red_dye",count:1,components:{"minecraft:custom_data":{ability:"radar",locked_slot:1b},"minecraft:consumable":{consume_seconds:0.05,animation:"none",has_consume_particles:false},"minecraft:use_cooldown":{seconds:20.0,cooldown_group:"maniac:radar"},"minecraft:item_name":'{"text":"Зов крови (ПКМ)","color":"red","italic":false}'}},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
+{
+  "values": ["maniac:tick"]
+}
