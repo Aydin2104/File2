@@ -1,6 +1,19 @@
-# --- 1. УДАЛЕНИЕ ВЫБРОШЕННОГО КРАСИТЕЛЯ С ЗЕМЛИ ---
-execute as @e[type=item] if items entity @s contents minecraft:red_dye[custom_data={ability:"radar"}] run kill @s
+# --- 1. УДАЛЕНИЕ ВЫБРОШЕННЫХ ПРЕДМЕТОВ СПОСОБНОСТЕЙ С ЗЕМЛИ ---
+execute as @e[type=item] if items entity @s contents minecraft:red_dye run kill @s
+execute as @e[type=item] if items entity @s contents minecraft:ink_sac run kill @s
+execute as @e[type=item] if items entity @s contents minecraft:feather run kill @s
 
-# --- 2. ЗАЩИТА СЛОТА 2 (Зов крови -> hotbar.1) ---
-execute as @a[tag=maniac] unless items entity @s hotbar.1 minecraft:red_dye[custom_data={ability:"radar"}] run clear @s minecraft:red_dye[custom_data={ability:"radar"}]
-execute as @a[tag=maniac] unless items entity @s hotbar.1 minecraft:red_dye[custom_data={ability:"radar"}] run item replace entity @s hotbar.1 with minecraft:red_dye[custom_data={ability:"radar"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
+# --- 2. ЗАЩИТА СЛОТА 2: Зов крови (hotbar.1) ---
+execute as @a[team=maniac] if items entity @s player.cursor minecraft:red_dye run item replace entity @s player.cursor with air
+execute as @a[team=maniac] unless items entity @s hotbar.1 minecraft:red_dye run clear @s minecraft:red_dye
+execute as @a[team=maniac] unless items entity @s hotbar.1 minecraft:red_dye run item replace entity @s hotbar.1 with minecraft:red_dye[custom_data={ability:"radar"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
+
+# --- 3. ЗАЩИТА СЛОТА 3: Покров тьмы (hotbar.2) ---
+execute as @a[team=maniac] if items entity @s player.cursor minecraft:ink_sac run item replace entity @s player.cursor with air
+execute as @a[team=maniac] unless items entity @s hotbar.2 minecraft:ink_sac run clear @s minecraft:ink_sac
+execute as @a[team=maniac] unless items entity @s hotbar.2 minecraft:ink_sac run item replace entity @s hotbar.2 with minecraft:ink_sac[custom_data={ability:"stealth"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:25.0,cooldown_group:"maniac:stealth"},item_name='{"text":"Покров тьмы (ПКМ)","color":"dark_purple","italic":false}']
+
+# --- 4. ЗАЩИТА СЛОТА 4: Рывок хищника (hotbar.3) ---
+execute as @a[team=maniac] if items entity @s player.cursor minecraft:feather run item replace entity @s player.cursor with air
+execute as @a[team=maniac] unless items entity @s hotbar.3 minecraft:feather run clear @s minecraft:feather
+execute as @a[team=maniac] unless items entity @s hotbar.3 minecraft:feather run item replace entity @s hotbar.3 with minecraft:feather[custom_data={ability:"dash"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:10.0,cooldown_group:"maniac:dash"},item_name='{"text":"Рывок хищника (ПКМ)","color":"aqua","italic":false}']
