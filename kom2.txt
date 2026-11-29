@@ -1,4 +1,1 @@
-advancement revoke @s only maniac:use_radar
-give @s minecraft:red_dye[custom_data={ability:"radar"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
-effect give @a[distance=1..100] minecraft:glowing 5 0 true
-playsound minecraft:entity.ender_dragon.growl master @a ~ ~ ~ 0.6 0.5
+item replace entity @s hotbar.1 with minecraft:red_dye[custom_data={ability:"radar",locked_slot:1b},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},use_remainder={id:"minecraft:red_dye",count:1,components:{"minecraft:custom_data":{ability:"radar",locked_slot:1b},"minecraft:consumable":{consume_seconds:0.05,animation:"none",has_consume_particles:false},"minecraft:use_cooldown":{seconds:20.0,cooldown_group:"maniac:radar"},"minecraft:item_name":'{"text":"Зов крови (ПКМ)","color":"red","italic":false}'}},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
