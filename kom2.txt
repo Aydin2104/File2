@@ -2,8 +2,8 @@
   "criteria": {
     "use": {
       "trigger": "minecraft:consume_item",
-      "conditions": { "item": { "items": "minecraft:ink_sac" } }
+      "conditions": { "item": { "items": "minecraft:feather" } }
     }
   },
-  "rewards": { "function": "maniac:ability_stealth" }
+  "rewards": { "function": "maniac:ability_dash" }
 }
