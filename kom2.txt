@@ -1,9 +1,4 @@
-{
-  "criteria": {
-    "use": {
-      "trigger": "minecraft:consume_item",
-      "conditions": { "item": { "items": "minecraft:red_dye", "predicates": { "minecraft:custom_data": "{ability:\"radar\"}" } } }
-    }
-  },
-  "rewards": { "function": "maniac:ability_radar" }
-}
+advancement revoke @s only maniac:use_radar
+give @s minecraft:red_dye[custom_data={ability:"radar"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
+effect give @a[distance=1..100] minecraft:glowing 5 0 true
+playsound minecraft:entity.ender_dragon.growl master @a ~ ~ ~ 0.6 0.5
