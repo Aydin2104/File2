@@ -1,0 +1,1 @@
+give @s minecraft:ender_eye[custom_data={ability:"radar"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
