@@ -1,2 +1,6 @@
-# 2-й слот (hotbar.1): Зов крови
-item replace entity @s hotbar.1 with minecraft:red_dye[custom_data={ability:"radar"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
+# --- 1. УДАЛЕНИЕ ВЫБРОШЕННОГО КРАСИТЕЛЯ С ЗЕМЛИ ---
+execute as @e[type=item] if items entity @s contents minecraft:red_dye[custom_data={ability:"radar"}] run kill @s
+
+# --- 2. ЗАЩИТА СЛОТА 2 (Зов крови -> hotbar.1) ---
+execute as @a[tag=maniac] unless items entity @s hotbar.1 minecraft:red_dye[custom_data={ability:"radar"}] run clear @s minecraft:red_dye[custom_data={ability:"radar"}]
+execute as @a[tag=maniac] unless items entity @s hotbar.1 minecraft:red_dye[custom_data={ability:"radar"}] run item replace entity @s hotbar.1 with minecraft:red_dye[custom_data={ability:"radar"},consumable={consume_seconds:0.05,animation:"none",has_consume_particles:false},use_cooldown={seconds:20.0,cooldown_group:"maniac:radar"},item_name='{"text":"Зов крови (ПКМ)","color":"red","italic":false}']
